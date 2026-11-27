@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema Escolar</h1>
+        <p>Gerenciamento acadêmico</p>
+    </header>
+
+    <main>
+        <h2>Bem-vindo ao Sistema Escolar</h2>
+
+        <section class="menu">
+            <button onclick="mostrarTela('alunos')">Alunos</button>
+            <button onclick="mostrarTela('professores')">Professores</button>
+            <button onclick="mostrarTela('disciplinas')">Disciplinas</button>
+            <button onclick="mostrarTela('avaliacoes')">Avaliações e Notas</button>
+        </section>
+
+        <section id="conteudo">
+            <p>Selecione uma opção acima para começar.</p>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
