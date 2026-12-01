@@ -1,0 +1,194 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f2f5f9;
+    color: #333;
+}
+
+header {
+    background-color: #164b73;
+    color: white;
+    padding: 25px 5%;
+}
+
+.cabecalho {
+    max-width: 1200px;
+    margin: auto;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 14px;
+    color: #dceaf5;
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.boas-vindas {
+    margin-bottom: 25px;
+}
+
+.boas-vindas h2 {
+    color: #164b73;
+    margin-bottom: 8px;
+}
+
+.boas-vindas p {
+    color: #666;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+button {
+    background-color: #164b73;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #236b9e;
+}
+
+#conteudo {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-height: 250px;
+}
+
+#conteudo h2 {
+    color: #164b73;
+    margin-bottom: 20px;
+}
+
+.mensagem-inicial {
+    text-align: center;
+    padding: 50px 10px;
+}
+
+.mensagem-inicial p {
+    color: #777;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+label {
+    font-weight: bold;
+    color: #444;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #236b9e;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #e8f0f6;
+    color: #164b73;
+}
+
+tr:hover {
+    background-color: #f7f9fb;
+}
+
+.mensagem-erro {
+    color: #b83232;
+    margin-top: 10px;
+}
+
+.mensagem-sucesso {
+    color: #287a55;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 95%;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
+
+    .menu button {
+        width: 100%;
+    }
+
+    #conteudo {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 500px;
+    }
+}
