@@ -1,101 +1,40 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema Escolar</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escola Saber | Sistema Escolar</title>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-
-    <section id="tela-login" class="login-container">
-        <div class="login-card">
-            <div class="login-icone">🎓</div>
-            <h1>Sistema Escolar</h1>
-            <p class="subtitulo">Gerenciamento acadêmico</p>
-
-            <h2>Bem-vindo(a)!</h2>
-            <p>Entre com seus dados para acessar o sistema.</p>
-
-            <form id="form-login">
-                <label for="login">Usuário</label>
-                <input type="text" id="login" name="login"
-                    placeholder="Digite seu usuário" required>
-
-                <label for="senha">Senha</label>
-                <input type="password" id="senha" name="senha"
-                    placeholder="Digite sua senha" required>
-
-                <button type="submit" id="botao-login">Entrar</button>
-                <div id="mensagem-login"></div>
-            </form>
-
-            <p class="rodape-login">Sistema Escolar © 2026</p>
-        </div>
-    </section>
-
-    <div id="area-sistema" style="display: none;">
-        <header>
-            <div class="cabecalho">
-                <h1>Sistema Escolar</h1>
-                <p>Gerenciamento acadêmico</p>
-                <p id="usuario-logado"></p>
-                <button onclick="sairSistema()">Sair</button>
-            </div>
-        </header>
-
-        <main>
-            <section class="boas-vindas">
-                <h2>Bem-vindo ao Sistema Escolar</h2>
-                <p>Selecione uma opção para continuar.</p>
-            </section>
-
-            <nav class="menu" id="menu-administrador" style="display:none;">
-                <button onclick="mostrarTela('alunos')">Alunos</button>
-                <button onclick="mostrarTela('professores')">Professores</button>
-                <button onclick="mostrarTela('disciplinas')">Disciplinas</button>
-                <button onclick="mostrarTela('avaliacoes')">Avaliações</button>
-                <button onclick="mostrarTela('notas')">Notas</button>
-                <button onclick="mostrarTela('secretarias')">Secretarias</button>
-                <button onclick="mostrarTela('cursos')">Cursos</button>
-                <button onclick="mostrarTela('usuarios')">Usuários</button>
-                <button onclick="mostrarTela('senha')">Alterar senha</button>
-            </nav>
-
-            <nav class="menu" id="menu-secretaria" style="display:none;">
-                <button onclick="mostrarTela('alunos')">Alunos</button>
-                <button onclick="mostrarTela('professores')">Professores</button>
-                <button onclick="mostrarTela('disciplinas')">Disciplinas</button>
-                <button onclick="mostrarTela('cursos')">Cursos</button>
-                <button onclick="mostrarTela('senha')">Alterar senha</button>
-            </nav>
-
-            <nav class="menu" id="menu-professor" style="display:none;">
-                <button onclick="mostrarTela('avaliacoes')">Minhas avaliações</button>
-                <button onclick="mostrarTela('notas')">Lançar notas</button>
-                <button onclick="mostrarTela('senha')">Alterar senha</button>
-            </nav>
-
-            <nav class="menu" id="menu-aluno" style="display:none;">
-                <button onclick="mostrarTela('perfil')">Meus dados</button>
-                <button onclick="mostrarTela('boletim')">Meu boletim</button>
-                <button onclick="mostrarTela('senha')">Alterar senha</button>
-            </nav>
-
-            <section id="conteudo">
-                <div class="mensagem-inicial">
-                    <h2>Bem-vindo(a)!</h2>
-                    <p>Selecione uma opção no menu.</p>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <p>Sistema Escolar - Projeto de Desenvolvimento de Sistemas</p>
-        </footer>
+<body class="login-body">
+  <main class="login-card">
+    <div class="brand-mark">ES</div>
+    <p class="eyebrow">PLATAFORMA DE GESTÃO ACADÊMICA</p>
+    <h1>Bem-vindo à Escola Saber</h1>
+    <p class="muted">Selecione seu perfil para entrar no sistema.</p>
+    <div class="profiles">
+      <button class="profile" data-role="ALUNO">
+        <span>♙</span>
+        Aluno
+      </button>
+      <button class="profile" data-role="SECRETARIA">
+        <span>▤</span>
+        Secretaria
+      </button>
+      <button class="profile" data-role="PROFESSOR">
+        <span>♧</span>
+        Professor
+      </button>
     </div>
-
-    <script src="js/script.js"></script>
+    <form id="loginForm" class="hidden">
+      <label for="cpf">CPF</label>
+      <input id="cpf" inputmode="numeric" maxlength="14" placeholder="Digite seu CPF" required>
+      <p id="identificacao" class="hint"></p>
+      <button class="primary full">Continuar</button>
+    </form>
+    <p id="mensagem" class="message"></p>
+    <small>Escola Saber • Educação, organização e futuro.</small>
+  </main>
+  <script src="/js/login.js"></script>
 </body>
 </html>

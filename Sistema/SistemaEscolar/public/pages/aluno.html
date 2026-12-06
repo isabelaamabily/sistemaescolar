@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aluno | Escola Saber</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="side-brand">
+                Escola Saber
+                <small>Área do Aluno</small>
+            </div>
+            <nav class="nav" id="nav">
+                <button class="active" data-view="inicio">⌂ Início</button>
+                <button data-view="boletim">▤ Boletim</button>
+                <button data-view="frequencia">◷ Frequência</button>
+                <button data-view="avaliacoes">▣ Avaliações futuras</button>
+                <button data-view="cadastro">♙ Meu cadastro</button>
+            </nav>
+            <button class="logout" onclick="sair()">Sair</button>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <h1 id="titulo">Meu desempenho</h1>
+                <span class="user-chip" id="nomeUsuario"></span>
+            </header>
+            <section id="conteudo"></section>
+        </main>
+    </div>
+    <script src="/js/api.js"></script>
+    <script src="/js/aluno.js"></script>
+</body>
+</html>

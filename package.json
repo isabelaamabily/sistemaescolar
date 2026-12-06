@@ -1,19 +1,21 @@
-{
-    "name": "sistema-escolar",
-    "version": "1.0.0",
-    "description": "Sistema de Gerenciamento Escolar",
-    "main": "server.js",
 
-    "scripts": {
-      "start": "node server.js",
-      "dev": "nodemon server.js"
-    },
-    "dependencies": {
-      "dotenv": "^16.4.5",
-      "express": "^4.21.2",
-      "mysql2": "^3.11.5"
-    },
-    "devDependencies": {
-      "nodemon": "^3.1.7"
-    }
+{
+  "name": "sistema-escolar",
+  "version": "1.0.0",
+  "description": "Sistema escolar com Node.js, Express e MySQL",
+  "main": "Sistema/SistemaEscolar/src/server.js",
+  "scripts": {
+    "start": "node Sistema/SistemaEscolar/src/server.js",
+    "dev": "nodemon Sistema/SistemaEscolar/src/server.js"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
   }
+}
