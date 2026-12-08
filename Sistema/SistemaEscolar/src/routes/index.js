@@ -13,8 +13,17 @@ router.post('/auth/login', asyncHandler(Auth.login));
 router.post('/setup/secretaria', asyncHandler(Auth.criarSecretariaInicial));
 // Cadastro de alunos.
 router.get('/alunos', autenticar, permitir('SECRETARIA'), asyncHandler(Cadastro.alunos));
-router.post('/alunos', autenticar, permitir('SECRETARIA'), asyncHandler(Cadastro.alunos));
-router.put('/alunos/:id', autenticar, permitir('SECRETARIA'), asyncHandler(Cadastro.alunos));
+
+router.post('/alunos', 
+    autenticar, 
+    permitir('SECRETARIA'), 
+    asyncHandler(Cadastro.alunos));
+
+router.put('/alunos/:id', 
+    autenticar, 
+    permitir('SECRETARIA'), 
+    asyncHandler(Cadastro.alunos));
+
 router.delete('/alunos/:id', autenticar, permitir('SECRETARIA'), asyncHandler(Cadastro.alunos));
 // Cadastro de professores.
 router.get('/professores', autenticar, permitir('SECRETARIA'), asyncHandler(Cadastro.professores));

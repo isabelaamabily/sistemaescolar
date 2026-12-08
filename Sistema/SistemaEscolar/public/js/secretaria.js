@@ -155,7 +155,7 @@ async function crudView() {
                 });
                 render(); // atualiza a tabela depois da exclusão
             } catch (e) {
-                alert(e.message);
+                alert(e.message); 
             }
         }
     });
@@ -190,10 +190,14 @@ async function formView(r) {
     // campos de alunos e professores
     if (isPessoa) {
         fields = `
-            <label>Nome<input name="nome" required value="${esc(r?.nome || '')}"></label>
-            <label>CPF<input name="cpf" maxlength="11" required ${r ? '' : 'placeholder="Somente números"'} value="${esc(r?.cpf || '')}"></label>
-            <label>E-mail<input name="email" type="email" required value="${esc(r?.email || '')}"></label>
-            <label>Nascimento<input name="nascimento" type="date" required value="${r?.nascimento ? String(r.nascimento).slice(0, 10) : ''}"></label>
+            <label>Nome<input name="nome" required value="${
+                esc(r?.nome || '')}"></label>
+            <label>CPF<input name="cpf" maxlength="11" required ${
+                r ? '' : 'placeholder="Somente números"'} value="${esc(r?.cpf || '')}"></label>
+            <label>E-mail<input name="email" type="email" required value="${
+                esc(r?.email || '')}"></label>
+            <label>Nascimento<input name="nascimento" type="date" required value="${
+                r?.nascimento ? String(r.nascimento).slice(0, 10) : ''}"></label>
             ${r && view === 'alunos' ? `
                 <label>Situação
                     <select name="status">
@@ -240,7 +244,7 @@ async function formView(r) {
         try {
             await api('/' + view + (r ? '/' + r.id : ''), {
                 method: r ? 'PUT' : 'POST',
-                body: JSON.stringify(d)
+                body: JSON.stringify(d) // transforma o objeto em JSON para enviar para a API
             });
             alert('Salvo com sucesso!');
             render(); // atualiza a lista depois de salvar
