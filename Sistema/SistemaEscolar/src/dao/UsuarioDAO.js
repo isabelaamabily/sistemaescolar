@@ -1,5 +1,6 @@
 const AppError = require('../utils/AppError');
 const db = require('../config/database');
+
 // Busca um usuário pelo CPF.
 async function buscarPorCpf(cpf) {
   const cpfLimpo = String(cpf).replace(/\D/g, '');

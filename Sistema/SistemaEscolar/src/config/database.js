@@ -15,10 +15,10 @@ if (ausentes.length) {
     throw new Error(`Variáveis de ambiente ausentes: ${ausentes.join(', ')}`);
 }
 
-// Conexão com o MySQL.
+// Conexão com o MySQL
 const db = mysql.createPool({
     host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT || 3306),
+    port: Number(process.env.DB_PORT || 3000),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME,
@@ -29,4 +29,4 @@ const db = mysql.createPool({
     dateStrings: true
 });
 
-module.exports = db;
+module.exports = db;    // exporta a conexão com o banco para ser usada em outros arquivos do sistema

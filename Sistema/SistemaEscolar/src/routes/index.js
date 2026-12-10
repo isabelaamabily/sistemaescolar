@@ -5,12 +5,15 @@ const Cadastro = require('../controllers/CadastroController');
 const Professor = require('../controllers/ProfessorController');
 const Aluno = require('../controllers/AlunoController');
 const { autenticar, permitir } = require('../middleware/auth');
+
 // Express 4 não encaminha automaticamente rejeições de funções async.
 const asyncHandler = funcao => (req, res, next) => Promise.resolve(funcao(req, res, next)).catch(next);
+
 // Autenticação e configuração inicial.
 router.post('/auth/identificar', asyncHandler(Auth.identificar));
 router.post('/auth/login', asyncHandler(Auth.login));
 router.post('/setup/secretaria', asyncHandler(Auth.criarSecretariaInicial));
+
 // Cadastro de alunos.
 router.get('/alunos', autenticar, permitir('SECRETARIA'), asyncHandler(Cadastro.alunos));
 

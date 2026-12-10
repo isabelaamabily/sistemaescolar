@@ -1,29 +1,43 @@
 // variável que guarda o perfil selecionado
 let perfil = '';
+
+
 // recupera os elementos do formulário no html
 const form = document.getElementById('loginForm');
 const cpf = document.getElementById('cpf');
 let usuarioEncontrado = null; // guarda os dados do usuário encontrado
 let timer; // controla o tempo de espera antes de consultar o cpf
+
+
 // seleção do perfil
-document.querySelectorAll('.profile').forEach(btn => btn.addEventListener('click', () => {
+document.querySelectorAll('.profile').forEach(btn => 
+    btn.addEventListener('click', () => {
+
     document.querySelectorAll('.profile').forEach(b => {
         b.classList.remove('selected'); // remove o destaque dos outros perfis
     });
+
     btn.classList.add('selected'); // destaca o perfil escolhido
     perfil = btn.dataset.role; // guarda o perfil selecionado
+    
     form.classList.remove('hidden'); // mostra o formulário
     document.getElementById('identificacao').textContent = 'Informe seu CPF para localizar seu cadastro.';
     cpf.focus(); // coloca o cursor no campo do cpf
 }));
+
+
 // identificação do usuário pelo cpf
 cpf.addEventListener('input', () => {
     cpf.value = cpf.value.replace(/\D/g, '').slice(0, 11); // permite somente números e limita a 11 dígitos
     usuarioEncontrado = null; // limpa o usuário encontrado anteriormente
+   
+   
     document.getElementById('identificacao').textContent = ''; // limpa a mensagem anterior
     clearTimeout(timer); // cancela a consulta anterior, se ainda estiver aguardando
+    
     if (cpf.value.length === 11) { // verifica se o cpf está completo
         const cpfConsultado = cpf.value; // mantém o CPF desta consulta, evitando respostas antigas
+        
         timer = setTimeout(async () => { // espera um pouco antes de consultar o servidor
             try {
                 const resposta = await fetch('/api/auth/identificar', {
@@ -31,13 +45,17 @@ cpf.addEventListener('input', () => {
                     headers: { 'Content-Type': 'application/json' }, // informa que os dados são json
                     body: JSON.stringify({ cpf: cpfConsultado }) // envia o cpf em formato json
                 });
+
                 const dados = await resposta.json(); // transforma a resposta em objeto
+                
                 if (!resposta.ok) {
                     throw new Error(dados.erro || 'Cadastro não encontrado.'); // mostra o erro se a consulta falhar
                 }
+                
                 if (cpf.value !== cpfConsultado) return; // ignora resposta de uma consulta antiga
                 usuarioEncontrado = dados; // guarda os dados encontrados
                 document.getElementById('identificacao').textContent = dados.nome + ' • ' + dados.perfil; // mostra o nome e o perfil
+                
                 if (dados.perfil !== perfil) { // verifica se o perfil selecionado está correto
                     document.getElementById('identificacao').textContent += ' • Selecione o perfil correto.';
                     return; // encerra a consulta se o perfil estiver diferente

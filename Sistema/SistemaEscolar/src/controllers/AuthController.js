@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const UsuarioDAO = require('../dao/UsuarioDAO');
 const db = require('../config/database');
+
 async function identificar(req, res) {
     const cpf = String(req.body.cpf || '').replace(/\D/g, '');
     if (cpf.length !== 11) {
